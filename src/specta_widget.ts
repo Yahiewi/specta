@@ -222,7 +222,7 @@ export class AppWidget extends Panel implements IAppWidget {
       return;
     }
     await nextFrame();
-    await this._model.saveHtmlToFile(this._host.node);
+    await this._model.saveHtmlToFile(this._host.node, outputs);
   }
 
   protected onCloseRequest(msg: Message): void {

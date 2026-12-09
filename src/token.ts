@@ -209,7 +209,7 @@ export interface IAppModel extends IDisposable {
   /**
    * Save the rendered view as `<notebook path>.html`
    */
-  saveHtmlToFile(node: HTMLElement): Promise<void>;
+  saveHtmlToFile(node: HTMLElement, outputs: SpectaCellOutput[]): Promise<void>;
 }
 
 export interface IAppWidget extends Widget {

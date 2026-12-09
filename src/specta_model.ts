@@ -386,9 +386,13 @@ export class AppModel implements IAppModel {
     this._snapshotChanged.emit();
   }
 
-  async saveHtmlToFile(node: HTMLElement): Promise<void> {
-    const content = renderHtml({
+  async saveHtmlToFile(
+    node: HTMLElement,
+    outputs: SpectaCellOutput[]
+  ): Promise<void> {
+    const content = await renderHtml({
       node,
+      outputs,
       title: PathExt.basename(this._filePath)
     });
     await this._manager.contents.save(`${this.options.context.path}.html`, {

@@ -116,7 +116,7 @@ Static rendering applies to notebooks. Other Jupyter-supported files rendered by
 
 The **Static rendering** section of the preview also has a **Save HTML page** button. It waits for the notebook to finish executing, then saves a static copy of the rendered document next to the notebook, with the same name followed by `.html` (`analysis.ipynb` → `analysis.ipynb.html`). An existing file with that name is replaced.
 
-The page is a single HTML file that can be shown to readers instead of running the notebook. Its scripts are removed: widgets look as they did on screen but can't be used. Like the cache buttons, it is only available in the preview.
+The page is an HTML file that can be shown to readers instead of running the notebook. Like in static rendering, widgets are rendered from their saved state, so they can be used as long as they don't need the kernel. Like the cache buttons, it is only available in the preview.
 
 ## Specta Configuration
 
