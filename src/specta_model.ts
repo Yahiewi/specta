@@ -1,4 +1,4 @@
-import { Dialog, showDialog } from '@jupyterlab/apputils';
+import { Dialog, IThemeManager, showDialog } from '@jupyterlab/apputils';
 import {
   CodeCell,
   CodeCellModel,
@@ -393,7 +393,8 @@ export class AppModel implements IAppModel {
     const content = await renderHtml({
       node,
       outputs,
-      title: PathExt.basename(this._filePath)
+      title: PathExt.basename(this._filePath),
+      themeManager: this.options.themeManager
     });
     await this._manager.contents.save(`${this.options.context.path}.html`, {
       type: 'file',
@@ -454,6 +455,7 @@ export namespace AppModel {
     editorServices: IEditorServices;
     kernelSpecManager: KernelSpec.IManager;
     spectaConfig: ISpectaAppConfig;
+    themeManager?: IThemeManager;
   }
 }
 

@@ -1,3 +1,4 @@
+import { IThemeManager } from '@jupyterlab/apputils';
 import {
   IEditorMimeTypeService,
   IEditorServices
@@ -48,7 +49,8 @@ export class SpectaWidgetFactory {
       notebookConfig: StaticNotebook.defaultNotebookConfig,
       editorServices: this._options.editorServices,
       kernelSpecManager: this._options.kernelSpecManager,
-      spectaConfig
+      spectaConfig,
+      themeManager: this._options.themeManager
     });
 
     // Create the specta pane
@@ -75,5 +77,6 @@ export namespace SpectaWidgetFactory {
     editorServices: IEditorServices;
     spectaLayoutRegistry: ISpectaLayoutRegistry;
     kernelSpecManager: KernelSpec.IManager;
+    themeManager?: IThemeManager;
   }
 }
